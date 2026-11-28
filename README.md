@@ -17,8 +17,7 @@ npm run build    # production build into dist/
 ## Design
 
 Quiet and editorial: bone paper, soft ink, lots of white space, the owner's own 35mm photos
-as the imagery. Inter Tight for text, Instrument Serif italic as the one flourish (`<em>` in
-headings), JetBrains Mono for small uppercase labels. No loud colours, nothing that shouts
+as the imagery. Inter Tight for all text, JetBrains Mono for small uppercase labels. No loud colours, nothing that shouts
 "sport". All colours and fonts are tokens at the top of `src/styles/global.css`. Home-page
 photos are picked at the top of `src/pages/index.astro`; the "Off the clock" list lives in
 `src/data/site.ts`.
