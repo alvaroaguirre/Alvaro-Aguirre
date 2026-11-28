@@ -28,50 +28,52 @@ export const socials = [
   { label: 'Goodreads', href: 'https://www.goodreads.com/user/show/42493361-alvaro-aguirre' },
 ];
 
-// Short, plain one-liners. The CV has the details.
+// One-liners in my own voice (from LinkedIn). The CV has the formal version.
 export const experience = [
   {
     role: 'Forward Deployed Engineering',
     org: 'ElevenLabs',
     place: 'Madrid',
     dates: '2026 — now',
-    blurb: 'Voice and conversational AI, working hands-on with large companies.',
+    blurb: 'Voice and conversational AI, hands-on with large companies.',
   },
   {
-    role: 'Deployment Lead',
+    role: 'Deployment Lead, FDE',
     org: 'Palantir',
     place: 'London, Madrid',
     dates: '2022 — 2026',
     blurb:
-      'Data and AI projects with governments across Europe, the Middle East and Latin America. Somewhere between NHS waiting lists and the Valencia floods.',
+      'Data-driven decision making for governments in the UK, EU, Middle East and Latam, mostly national security and intelligence. Data pipelines, geospatial signals, AI, and other stuff I can’t talk about.',
   },
   {
-    role: 'Lead Data Analyst',
+    role: 'Global Lead of Promotions',
     org: 'Glovo',
     place: 'Barcelona',
     dates: '2021 — 2022',
-    blurb: 'Promotions, globally. Lots of experiments.',
+    blurb:
+      'Started as a data analyst on global growth across 25+ countries, ended up leading promos. Mostly learned how to build a team.',
   },
   {
     role: 'Associate Consultant',
     org: 'Bain & Company',
     place: 'Madrid',
     dates: '2021',
-    blurb: 'Farm mechanisation in Malawi and Mozambique, and some retail segmentation.',
+    blurb: 'Lots of PowerPoint slides and corporate jargon. Missed working with data.',
   },
   {
     role: 'Quantitative Researcher',
     org: 'Systemic Risk Centre, LSE',
     place: 'London',
     dates: '2020',
-    blurb: 'Asset pricing simulations, and teaching R to finance students.',
+    blurb:
+      'Stochastic differential equations, asset pricing and trading algorithms. Also wrote teaching material and a programming bootcamp for the finance department.',
   },
   {
-    role: 'Data & Project Management',
-    org: 'Amazon Kindle',
+    role: 'Data Analyst, Kindle',
+    org: 'Amazon',
     place: 'Madrid',
     dates: '2017 — 2018',
-    blurb: 'Fraud detection and reporting for Kindle Direct Publishing.',
+    blurb: 'Used data to help indie authors make a living out of writing (and built fraud models on the side).',
   },
 ];
 
@@ -84,7 +86,7 @@ export const education = [
   },
   {
     school: 'UC Berkeley',
-    degree: 'A year as a visiting student',
+    degree: 'A year as a visiting student in economics',
     dates: '2015 — 2016',
   },
   {
