@@ -1,0 +1,158 @@
+---
+import '../styles/global.css';
+import { site, nav, socials } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  wide?: boolean;
+}
+
+const { title, description = site.description, wide = false } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <header class="site-header container wide">
+      <a href="/" class="brand">Alvaro Aguirre</a>
+      <nav aria-label="Main">
+        <ul>
+          {nav.filter((n) => n.href !== '/').map((item) => (
+            <li>
+              <a href={item.href} class:list={[{ active: isActive(item.href) }]}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="dot" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <main class:list={['container', { wide }]}>
+      <slot />
+    </main>
+
+    <footer class="site-footer container wide">
+      <div class="foot-row">
+        <span class="label">Alvaro Aguirre · Madrid</span>
+        <ul>
+          {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+          <li><a href={`mailto:${site.email}`}>Email</a></li>
+          <li><a href={site.cv} target="_blank" rel="noopener">CV</a></li>
+        </ul>
+      </div>
+      <p class="label">Since 2020 · © {new Date().getFullYear()}</p>
+    </footer>
+
+    <script is:inline>
+      document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const dark =
+          root.dataset.theme === 'dark' ||
+          (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    flex-wrap: wrap;
+    padding-top: 1.75rem;
+    padding-bottom: clamp(3.5rem, 10vw, 7rem);
+  }
+  .brand {
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  nav { margin-left: auto; }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.6rem;
+  }
+  nav a {
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  nav a:hover, nav a.active { color: var(--ink); }
+  .theme-toggle {
+    background: none;
+    border: 0;
+    padding: 0.25rem;
+    cursor: pointer;
+    align-self: center;
+  }
+  .dot {
+    display: block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    border: 1px solid var(--ink);
+    background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+  }
+  @media (max-width: 40rem) {
+    .site-header { position: relative; padding-right: calc(var(--gutter) + 1.5rem); }
+    .theme-toggle { position: absolute; right: var(--gutter); top: 1.75rem; }
+    nav { margin-left: 0; width: 100%; }
+    nav ul { gap: 0.25rem 1.2rem; }
+  }
+
+  main { padding-bottom: 7rem; min-height: 60vh; }
+
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .foot-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .site-footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; }
+  .site-footer ul a { font-size: 0.88rem; text-decoration: none; color: var(--ink-2); }
+  .site-footer ul a:hover { color: var(--ink); }
+  .site-footer p { margin: 0; }
+</style>

@@ -1,0 +1,38 @@
+---
+// Layout for simple markdown pages in src/pages/*.md
+// Front-matter:
+//   title        page title (shown big)
+//   description  meta description
+//   eyebrow      small label above the title (optional)
+//   intro        lead paragraph under the title (optional)
+//   archive      true, or a sentence → "from the 2020 site" note
+//   archiveLabel chip text for that note (default "Archive")
+import Base from './Base.astro';
+
+const { frontmatter } = Astro.props;
+---
+
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <article class="prose">
+    {frontmatter.eyebrow && <p class="label eyebrow">{frontmatter.eyebrow}</p>}
+    <h1>{frontmatter.title}</h1>
+    {frontmatter.intro && <p class="intro" set:html={frontmatter.intro} />}
+    {frontmatter.archive && (
+      <p class="archive-note">
+        <span class="label">{frontmatter.archiveLabel ?? 'Archive'}</span>
+        <span>
+          {typeof frontmatter.archive === 'string'
+            ? frontmatter.archive
+            : 'This page is from the original 2020 version of the site. Kept as it was, for the record.'}
+        </span>
+      </p>
+    )}
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .eyebrow { margin-bottom: 1.25rem; }
+  h1 { margin-bottom: 1.5rem; }
+  .intro { font-size: 1.12rem; color: var(--ink-2); margin-bottom: 2.5rem; }
+</style>
