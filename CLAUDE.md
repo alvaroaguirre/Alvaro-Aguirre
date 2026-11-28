@@ -46,6 +46,7 @@ photos are picked at the top of `src/pages/index.astro`; the "Off the clock" lis
 | CV | `public/assets/docs/CV_AlvaroAguirre.pdf` |
 | Static files served as-is (AeroPress app, café map, R seminars, post files) | `public/` |
 | Build-time fixes to the 2020 café map | `scripts/patch-legacy.mjs` |
+| Original photo uploads from 2020 (not all on the site yet) | GitHub issues #1–#5 "Images" |
 
 ## Common tasks
 

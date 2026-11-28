@@ -81,17 +81,19 @@ export const education = [
     school: 'London School of Economics',
     degree: 'MSc Econometrics and Mathematical Economics',
     dates: '2019 — 2020',
-    note: 'Fundación Ramón Areces scholarship',
+    note: 'Graduated with Distinction. Fundación Ramón Areces scholarship',
   },
   {
     school: 'UC Berkeley',
     degree: 'A year as a visiting student in economics',
     dates: '2015 — 2016',
+    note: '4.0 GPA',
   },
   {
     school: 'Universidad Carlos III de Madrid',
     degree: 'BSc Economics',
     dates: '2013 — 2017',
+    note: 'Summa cum laude. Premio Extraordinario de Fin de Carrera',
   },
 ];
 
@@ -99,15 +101,15 @@ export const education = [
 export const offTheClock = [
   {
     title: 'Running',
-    text: 'Half marathons in a bunch of different cities. Slowly working up to the full thing.',
+    text: 'Anything from 5Ks to marathons.',
     href: 'https://www.strava.com/athletes/74627202',
   },
   {
     title: 'Cycling',
-    text: 'Road bike when the weather says yes, the trainer at home when it doesn’t. Also on Zwift.',
+    text: 'Riding on the road, or Zwifting at home.',
     href: 'https://www.strava.com/athletes/74627202',
   },
-  { title: 'Guitar', text: 'Neo-soul, jazz, blues. Most days.', href: '/interests#music' },
-  { title: 'Film', text: 'A Pentax K1000 and a Zorki 4K.', href: '/photography' },
+  { title: 'Guitar', text: 'Neo-soul, jazz, blues.', href: '/interests#music' },
+  { title: 'Film', text: 'Pentax K1000, Zorki 4K, and more recently a digital Fujifilm X100VI.', href: '/photography' },
   { title: 'Books', text: 'A few favourites.', href: '/interests#books' },
 ];
