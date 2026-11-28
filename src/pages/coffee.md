@@ -2,7 +2,8 @@
 layout: ../layouts/Page.astro
 title: "Coffee and cafés"
 description: "Coffee, cafés, brew recipes and an AeroPress recipe generator."
-eyebrow: "Off the clock · Coffee"
+eyebrow: "Archive · 2020"
+archive: "From the 2020 version of the site. Cafés, beans and recipes have changed since; kept for the record."
 ---
 
 One of my biggest passions is specialty coffee. I frequently spend hours in coffee shops reading, and a few years ago I started talking to the baristas and owners trying to learn more about the coffee I was served. Where it came from, what process did the beans go through, how was it brewed. I discovered it was a fantastically complex world. During my masters degree, I explored this passion further by joining the Coffee Society of my College, participating in tastings, visits to cafés, and learning lots. Brewing coffee is an important part of my days, a very slow and relaxing time for myself. 

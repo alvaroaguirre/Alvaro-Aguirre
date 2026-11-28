@@ -6,7 +6,7 @@ export const site = {
   role: 'Forward Deployed Engineer at ElevenLabs',
   location: 'Madrid',
   description:
-    "Alvaro Aguirre's personal site. Peruvian in Madrid. Work, old blog posts, film photos, coffee, running and cycling.",
+    "Alvaro Aguirre's personal site. Peruvian in Madrid. Work, old blog posts, film photos, running and cycling.",
   email: 'alvaro@alvaroaguirre.com',
   cv: '/assets/docs/CV_AlvaroAguirre.pdf',
 };
@@ -16,7 +16,6 @@ export const nav = [
   { href: '/projects', label: 'Projects' },
   { href: '/blog', label: 'Writing' },
   { href: '/photography', label: 'Photos' },
-  { href: '/coffee', label: 'Coffee' },
   { href: '/interests', label: 'Interests' },
 ];
 
@@ -109,7 +108,6 @@ export const offTheClock = [
     href: 'https://www.strava.com/athletes/74627202',
   },
   { title: 'Guitar', text: 'Neo-soul, jazz, blues. Most days.', href: '/interests#music' },
-  { title: 'Coffee', text: 'Probably too much effort for a cup.', href: '/coffee' },
   { title: 'Film', text: 'A Pentax K1000 and a Zorki 4K.', href: '/photography' },
   { title: 'Books', text: 'A few favourites.', href: '/interests#books' },
 ];

@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: "Interests"
-description: "Running, cycling, music, books and home."
+description: "Running, cycling, coffee, music, books and home."
 intro: "Things I do when I’m not working. Music, books and home were written back in 2020; running and cycling are newer."
 eyebrow: "Off the clock"
 ---
@@ -13,6 +13,10 @@ I like running races in different places, it's a good excuse to see a city at 7a
 ### Cycling
 
 Road cycling is the other one. Long rides when the weather cooperates, the trainer at home when it doesn't. Both end up on [Strava](https://www.strava.com/athletes/74627202), and you can find me on Zwift too.
+
+### Coffee
+
+Still brewing unnecessarily fancy coffee. Back in 2020 I wrote a [whole page about it](/coffee), with a café map and an [AeroPress recipe generator](/AeroPressRecipe.html). It's quite out of date now, but it's still there.
 
 ### Books
 
