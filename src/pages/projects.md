@@ -99,7 +99,7 @@ I enjoy logic puzzles and math challenges, so when I found out about [Project Eu
 
 In [this](https://github.com/alvaroaguirre/Project_Euler) github repository you will find my solutions for some problems, written in Python. I plan on keep adding solutions there. If you would like us to work on a problem together, I would love to. Please email me and we can arrange a meeting.
 
-<img src="https://projecteuler.net/images/euler_portrait.png">
+<img src="/assets/img/euler_portrait.png" alt="Leonhard Euler">
 
 
 ### Contests with Uncertainty on Success Functions

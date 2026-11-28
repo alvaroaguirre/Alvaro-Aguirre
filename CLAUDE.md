@@ -40,12 +40,13 @@ photos are picked at the top of `src/pages/index.astro`; the "Off the clock" lis
 | Name, role, email, nav, social links, **experience and education** | `src/data/site.ts` |
 | Home page | `src/pages/index.astro` |
 | Blog posts | `src/content/blog/*.md` (file name = URL: `/blog/<name>.html`) |
-| Photos | files in `src/assets/photos/`, order and titles in `src/data/photos.ts` |
+| Photos | files in `src/assets/photos/`, order, titles and **favourites** (`featured`) in `src/data/photos.ts` |
 | Simple pages (projects, coffee, interests, R, …) | `src/pages/*.md` |
 | Styles / colours / dark mode | `src/styles/global.css` |
 | CV | `public/assets/docs/CV_AlvaroAguirre.pdf` |
 | Static files served as-is (AeroPress app, café map, R seminars, post files) | `public/` |
 | Build-time fixes to the 2020 café map | `scripts/patch-legacy.mjs` |
+| Original photo uploads from 2020 (not all on the site yet) | GitHub issues #1–#5 "Images" |
 
 ## Common tasks
 

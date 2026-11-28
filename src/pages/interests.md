@@ -8,7 +8,7 @@ eyebrow: "Off the clock"
 
 ### Running
 
-I like running races in different places, it's a good excuse to see a city at 7am with a few thousand strangers. A handful of half marathons so far, and now slowly shifting the focus to marathons.
+I like running races in different places, it's a good excuse to see a city at 7am with a few thousand strangers. Anything from 5Ks to marathons.
 
 ### Cycling
 

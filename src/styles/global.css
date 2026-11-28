@@ -194,3 +194,12 @@ th { font-weight: 500; color: var(--muted); }
 .card-link span { display: block; margin-top: 0.6rem; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
 .card-link:hover img { opacity: 0.85; }
 .card-link:hover span { color: var(--ink); }
+
+/* Charts and diagrams from 2020 often have transparent backgrounds:
+   give them a white card so they read in both themes. */
+.prose img[src$='.svg'],
+.prose img[src$='.png'] {
+  background: #fff;
+  padding: 0.75rem;
+  border-radius: 4px;
+}

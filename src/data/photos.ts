@@ -1,6 +1,10 @@
-// Film photos shown on /photography, in display order.
+// Photos shown on /photography, in display order (mostly 35mm film).
 // To add one: drop the file in src/assets/photos/ and add a line here.
 export const photos: { file: string; title: string }[] = [
+  // Recent, from Instagram (@noimportra)
+  { file: 'cafe_by_the_sea.jpg', title: 'Café by the sea' },
+  { file: 'fuel_stop.jpg', title: 'Fuel stop' },
+  { file: 'proximo_viaje.jpg', title: 'A un clic de tu próximo viaje' },
   { file: 'pink.jpg', title: 'Pink trees' },
   { file: 'plane.jpg', title: 'Little plane' },
   { file: 'dust.jpg', title: 'Rust' },
@@ -36,4 +40,32 @@ export const photos: { file: string; title: string }[] = [
   { file: 'honest.jpeg', title: 'Honest Greens' },
   { file: 'electric.jpeg', title: 'Electricity' },
   { file: 'libros.jpeg', title: 'Libros' },
+  // Added 2026, from the photo uploads in the repo's GitHub issues (London and the south coast)
+  { file: 'narrowboat.jpg', title: 'Narrowboat' },
+  { file: 'ice_lollies.jpg', title: 'Ice lollies' },
+  { file: 'double_exposure.jpg', title: 'Double exposure' },
+  { file: 'allium.jpg', title: 'Allium' },
+  { file: 'red_volvo.jpg', title: 'Red Volvo' },
+  { file: 'glass_curve.jpg', title: 'Glass curve' },
+  { file: 'under_the_bridge.jpg', title: 'Under the bridge' },
+  { file: 'millennium_bridge.jpg', title: 'Millennium Bridge' },
+  { file: 'tate_modern.jpg', title: 'Tate Modern' },
+  { file: 'alley.jpg', title: 'Alley' },
+  { file: 'st_dunstan.jpg', title: 'St Dunstan in the East' },
+  { file: 'barbican.jpg', title: 'Barbican' },
+  { file: 'gold_balloon.jpg', title: 'Gold balloon' },
+  { file: 'trafalgar.jpg', title: 'Trafalgar Square' },
+  { file: 'commute.jpg', title: 'Commute' },
+  { file: 'fishing.jpg', title: 'Fishing' },
+  { file: 'piper.jpg', title: 'Piper' },
+  { file: 'white_cliffs.jpg', title: 'White cliffs' },
+  { file: 'lighthouse.jpg', title: 'Lighthouse' },
+  { file: 'big_wheel.jpg', title: 'Big wheel' },
+  { file: 'left_behind.jpg', title: 'Left behind' },
 ];
+
+// Favourites: shown first in the /photography grid (in this order).
+// The first three also appear on the home page.
+export const featured = ['cafe_by_the_sea.jpg', 'fuel_stop.jpg', 'proximo_viaje.jpg', 'swan.jpeg', 'birdman.jpeg'];
+
+export const instagram = { handle: '@noimportra', href: 'https://www.instagram.com/noimportra/' };
