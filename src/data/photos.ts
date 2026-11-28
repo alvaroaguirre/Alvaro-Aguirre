@@ -64,7 +64,7 @@ export const photos: { file: string; title: string }[] = [
   { file: 'left_behind.jpg', title: 'Left behind' },
 ];
 
-// Favourites: shown big at the top of /photography (in this order).
+// Favourites: shown first in the /photography grid (in this order).
 // The first three also appear on the home page.
 export const featured = ['cafe_by_the_sea.jpg', 'fuel_stop.jpg', 'proximo_viaje.jpg', 'swan.jpeg', 'birdman.jpeg'];
 

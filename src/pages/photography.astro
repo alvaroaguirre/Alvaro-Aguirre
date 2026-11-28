@@ -19,7 +19,8 @@ const favs = featured.map((f) => {
   if (!it) throw new Error(`Featured photo not in photos list: ${f}`);
   return it;
 });
-const rest = items.filter((i) => !featured.includes(i.file));
+// One continuous grid: favourites first, then everything else in the usual order.
+const ordered = [...favs, ...items.filter((i) => !featured.includes(i.file))];
 ---
 
 <Base title="Photography" description="Photos by Alvaro Aguirre, mostly 35mm film." wide>
@@ -32,36 +33,18 @@ const rest = items.filter((i) => !featured.includes(i.file));
     </p>
   </div>
 
-  <section class="favs">
-    <div class="section-head"><h2 class="label">Favourites</h2></div>
-    <div class="fav-grid">
-      {favs.map((p, i) => (
-        <figure class:list={[`f${i}`]}>
+  <div class="grid">
+      {ordered.map((p, i) => (
+        <figure style={`--r: ${(p.src.width / p.src.height).toFixed(3)}`}>
           <a href={p.full} data-title={p.title}>
-            <Image src={p.src} alt={p.title} widths={[600, 1000, 1600]} sizes="(max-width: 640px) 100vw, 50vw" loading="eager" />
-          </a>
-          <figcaption class="label">{p.title}</figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <h2 class="label">Everything else</h2>
-      <a class="label" href={instagram.href} target="_blank" rel="noopener">More on Instagram ↗</a>
-    </div>
-    <div class="grid">
-      {rest.map((p, i) => (
-        <figure>
-          <a href={p.full} data-title={p.title}>
-            <Image src={p.src} alt={p.title} widths={[400, 700, 1000]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" loading={i < 6 ? 'eager' : 'lazy'} />
+            <Image src={p.src} alt={p.title} widths={[400, 700, 1000]} sizes="(max-width: 640px) 100vw, 50vw" loading={i < 6 ? 'eager' : 'lazy'} />
           </a>
           <figcaption class="label"><span class="n">{String(i + 1).padStart(2, '0')}</span> {p.title}</figcaption>
         </figure>
       ))}
-    </div>
-  </section>
+  </div>
+
+  <p class="more label"><a href={instagram.href} target="_blank" rel="noopener">More on Instagram ↗</a></p>
 
   <dialog class="lightbox" aria-label="Photo viewer">
     <button class="close" aria-label="Close">×</button>
@@ -103,33 +86,25 @@ const rest = items.filter((i) => !featured.includes(i.file));
 </script>
 
 <style>
-  .favs { margin-bottom: 5rem; }
-  .fav-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 1.5rem;
-    align-items: start;
-  }
-  .fav-grid figure { margin: 0; }
-  .fav-grid img { display: block; width: 100%; height: auto; }
-  .f0 { grid-column: span 4; }
-  .f1 { grid-column: span 2; }
-  .f2 { grid-column: span 2; }
-  .f3 { grid-column: span 4; }
-  .f4 { grid-column: 3 / span 2; }
-  @media (max-width: 44rem) {
-    .fav-grid { grid-template-columns: 1fr; }
-    .fav-grid figure { grid-column: auto; }
-  }
+  .more { margin-top: 2rem; }
+  .more a { text-decoration: none; }
 
   .head { max-width: var(--measure); margin-bottom: 3rem; }
   .intro { font-size: 1.05rem; color: var(--ink-2); }
   .head .label { margin-bottom: 1.25rem; }
+  /* Justified rows: every photo in a row has the same height, nothing is cropped,
+     and the order reads left to right (so favourites come first). --r = width / height. */
   .grid {
-    columns: 3 18rem;
-    column-gap: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 1.25rem;
+    --row: 13.5rem;
   }
-  figure { margin: 0 0 2rem; break-inside: avoid; }
+  .grid::after { content: ''; flex-grow: 999; }
+  figure { margin: 0; flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row)); min-width: 0; }
+  @media (max-width: 40rem) {
+    .grid { --row: 9rem; gap: 1.5rem 0.75rem; }
+  }
   figure a { display: block; overflow: hidden; }
   figure img { display: block; width: 100%; height: auto; transition: transform 0.4s ease, opacity 0.2s; }
   figure a:hover img { transform: scale(1.02); }
