@@ -1,0 +1,52 @@
+<html>
+    <head>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>    
+        <link rel="stylesheet" href="assets/aeropress/style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" charset="UTF-8"> 
+        <meta name="author" content="Alvaro Aguirre">
+        <meta name="keywords" content="Alvaro, Aguirre, Moya, alvaroaguirre, AeroPress, aeropress, recipe">
+        <meta name="description" content="AeroPress Recipe Generator">
+        <title>AeroPress Recipes</title>
+    </head>
+    <body>
+
+        <script src='assets/aeropress/aero.js'></script>
+
+        <div class='container'>
+
+            <div class = 'image'>
+                <img class = 'aeroimg' src = 'assets/aeropress/apress.png'>
+            </div>    
+
+            <div class = 'recipebox'>
+
+                <h1 class = 'title'>Aeropress Recipe Generator</h1>
+
+                <button class = "but" onclick="generateRecipe(), clearTimer()"">Give me a recipe!</button>
+
+                <div id = "recipe">
+                    <p id = "water"></p>
+                    <p id = "grams_grind"></p>
+                    <p id = "posit"></p>
+                    <p id = "filter"></p>
+                    <p>Put the coffee in the chamber</p>
+                    <p id = "bloom_amt"></p>
+                    <p id = "bloom_time"></p>
+                    <p id = "pour"></p>
+                    <p id = "press"></p>
+                    <p>Enjoy your coffee</p>
+                    <div id = "timerwrap">
+                        <button class = "timerbut" id = "start" onclick="startTimer()">Timer</button>
+                        <button class = "timerbut" id = "pause" onclick="stopTimer()">Pause</button>
+                        <button class = "timerbut" id = "resume" onclick="resumeTimer()">Resume</button>
+                        <button class = "timerbut" id = "restart" onclick="restartTimer()">Restart</button>
+                        <p id = "timer">00:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+    <footer>
+        <p>Created by <a href="/">Alvaro Aguirre</a></p>
+    </footer>
+</html>

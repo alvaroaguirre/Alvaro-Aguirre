@@ -1,0 +1,205 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site, experience, education, offTheClock } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => +b.data.date - +a.data.date)
+  .slice(0, 4);
+const year = (d: Date) => d.getFullYear();
+
+// Film photos used on the home page (files in src/assets/photos)
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', { eager: true });
+const photo = (f: string) => files[`../assets/photos/${f}`].default;
+const hero = { src: photo('spanish-sea.jpeg'), caption: 'Spanish sea' };
+const strip = [
+  { src: photo('filomena.jpg'), caption: 'Filomena' },
+  { src: photo('canal_house.jpeg'), caption: 'Canal house' },
+  { src: photo('pink.jpg'), caption: 'Pink trees' },
+];
+---
+
+<Base wide>
+  <section class="intro">
+    <p class="label">Madrid</p>
+    <h1>Hi, I'm <em>Alvaro</em>.</h1>
+    <p class="lede">
+      Peruvian, living in Madrid. I work at{' '}<a href="https://elevenlabs.io" target="_blank" rel="noopener">ElevenLabs</a>.
+      Before that Palantir, Glovo, Bain and Amazon, with a stop at the LSE in between. Most weekends I'm out running or
+      on the bike. This site has been around since 2020 and a lot of it is from back then.
+    </p>
+  </section>
+
+  <figure class="hero">
+    <Image src={hero.src} alt={hero.caption} widths={[800, 1400, 2000]} sizes="(max-width: 72rem) 100vw, 72rem" loading="eager" />
+    <figcaption class="label">{hero.caption} — 35mm</figcaption>
+  </figure>
+
+  <section class="row">
+    <h2 class="label">About</h2>
+    <div class="text">
+      <p>
+        I grew up between{' '}<a href="https://en.wikipedia.org/wiki/Ayacucho" target="_blank" rel="noopener">Ayacucho</a>{' '}
+        and Lima, moved to Spain at 17, and have bounced between Madrid, Berkeley and London since. Studied economics,
+        then econometrics and maths at the LSE.
+      </p>
+      <p>
+        Most of my work has been somewhere between the technical side and the people side: building things with data,
+        then sitting with whoever has to use them. Lately that's meant AI, first with governments at Palantir, now with
+        voice at ElevenLabs. I've also given a talk on AI applied to counter-terrorism and national security.
+      </p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2 class="label">Experience</h2>
+    <ol class="list">
+      {experience.map((job) => (
+        <li>
+          <span class="when mono">{job.dates}</span>
+          <div>
+            <p class="what">{job.org} <span class="muted">· {job.role}</span></p>
+            <p class="blurb">{job.blurb}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="row">
+    <h2 class="label">Education</h2>
+    <ol class="list">
+      {education.map((e) => (
+        <li>
+          <span class="when mono">{e.dates}</span>
+          <div>
+            <p class="what">{e.school}</p>
+            <p class="blurb">{e.degree}{e.note && <>. {e.note}</>}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="cv"><a href={site.cv} target="_blank" rel="noopener">Download CV ↗</a></p>
+  </section>
+
+  <section class="row">
+    <h2 class="label">Off the clock</h2>
+    <ul class="list compact">
+      {offTheClock.map((t) => (
+        <li>
+          <a href={t.href} {...(t.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+            <span class="what">{t.title}</span>
+            <span class="blurb">{t.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="strip">
+    {strip.map((p) => (
+      <a href="/photography">
+        <Image src={p.src} alt={p.caption} widths={[500, 900]} sizes="(max-width: 40rem) 100vw, 33vw" />
+        <span class="label">{p.caption}</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="row">
+    <h2 class="label">Writing</h2>
+    <div>
+      <ul class="list compact">
+        {posts.map((p) => (
+          <li>
+            <a href={`/blog/${p.id}`}>
+              <span class="what">{p.data.title}</span>
+              <span class="mono">{year(p.data.date)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="cv"><a href="/blog">All writing →</a></p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2 class="label">Contact</h2>
+    <p class="text big"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  </section>
+</Base>
+
+<style>
+  .intro { max-width: 44rem; margin-bottom: clamp(3rem, 8vw, 5rem); }
+  .intro .label { margin-bottom: 1.5rem; }
+  .intro h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; margin-bottom: 1.5rem; }
+  .lede { font-size: 1.12rem; color: var(--ink-2); max-width: 36rem; margin: 0; }
+
+  .hero { margin: 0 0 clamp(4rem, 10vw, 7rem); }
+  .hero img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  figcaption { margin-top: 0.75rem; }
+
+  /* Editorial row: small label on the left, content on the right */
+  .row {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 1rem 2rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+    margin-bottom: 4.5rem;
+  }
+  .row > h2 { margin: 0.3rem 0 0; }
+  .text { max-width: var(--measure); }
+  .text p:last-child { margin-bottom: 0; }
+  .big { font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: -0.02em; }
+  @media (max-width: 44rem) {
+    .row { grid-template-columns: 1fr; }
+  }
+
+  .list { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+  .list > li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 0 0 1.4rem;
+  }
+  .when { padding-top: 0.2rem; white-space: nowrap; }
+  .what { margin: 0; font-weight: 500; }
+  .blurb { margin: 0.2rem 0 0; color: var(--ink-2); font-size: 0.93rem; line-height: 1.55; }
+  @media (max-width: 34rem) {
+    .list > li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+
+  .list.compact > li { display: block; padding: 0; }
+  .list.compact a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    flex-wrap: wrap;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  .list.compact li:first-child a { padding-top: 0.15rem; }
+  .list.compact .blurb { margin: 0; }
+  .list.compact a:hover .what { text-decoration: underline; text-underline-offset: 0.25em; }
+
+  .cv { margin: 1.25rem 0 0; font-size: 0.93rem; }
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 4.5rem;
+  }
+  .strip a { text-decoration: none; }
+  .strip img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity 0.3s; }
+  .strip a:hover img { opacity: 0.85; }
+  .strip .label { display: block; margin-top: 0.6rem; }
+  @media (max-width: 40rem) {
+    .strip { grid-template-columns: 1fr 1fr; }
+    .strip a:last-child { display: none; }
+  }
+</style>
