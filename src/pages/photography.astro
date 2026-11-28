@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { photos } from '../data/photos';
+import { photos, featured, instagram } from '../data/photos';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png}', { eager: true });
 
@@ -14,28 +14,54 @@ const items = await Promise.all(
     return { ...p, src: mod.default, full: full.src };
   }),
 );
+const favs = featured.map((f) => {
+  const it = items.find((i) => i.file === f);
+  if (!it) throw new Error(`Featured photo not in photos list: ${f}`);
+  return it;
+});
+const rest = items.filter((i) => !featured.includes(i.file));
 ---
 
-<Base title="Film photography" description="35mm film photos by Alvaro Aguirre." wide>
+<Base title="Photography" description="Photos by Alvaro Aguirre, mostly 35mm film." wide>
   <div class="head">
-    <p class="label">35mm · Pentax K1000 · Zorki 4K</p>
-    <h1>Film photography</h1>
+    <p class="label">35mm · Pentax K1000 · Zorki 4K · Fujifilm X100VI</p>
+    <h1>Photography</h1>
     <p class="intro">
-      35mm, mostly shot in 2020–2021 on a late-70s Pentax K1000 and a 1977 Zorki 4K. Madrid, London and
-      whatever was within walking distance during lockdown. Click to enlarge.
+      Mostly 35mm film on a late-70s Pentax K1000 and a 1977 Zorki 4K, and more recently a Fujifilm X100VI.
+      The newer stuff lives on Instagram at{' '}<a href={instagram.href} target="_blank" rel="noopener">{instagram.handle}</a>.
     </p>
   </div>
 
-  <div class="grid">
-    {items.map((p, i) => (
-      <figure>
-        <a href={p.full} data-index={i} data-title={p.title}>
-          <Image src={p.src} alt={p.title} widths={[400, 700, 1000]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" loading={i < 6 ? 'eager' : 'lazy'} />
-        </a>
-        <figcaption class="label"><span class="n">{String(i + 1).padStart(2, '0')}</span> {p.title}</figcaption>
-      </figure>
-    ))}
-  </div>
+  <section class="favs">
+    <div class="section-head"><h2 class="label">Favourites</h2></div>
+    <div class="fav-grid">
+      {favs.map((p, i) => (
+        <figure class:list={[`f${i}`]}>
+          <a href={p.full} data-title={p.title}>
+            <Image src={p.src} alt={p.title} widths={[600, 1000, 1600]} sizes="(max-width: 640px) 100vw, 50vw" loading="eager" />
+          </a>
+          <figcaption class="label">{p.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2 class="label">Everything else</h2>
+      <a class="label" href={instagram.href} target="_blank" rel="noopener">More on Instagram ↗</a>
+    </div>
+    <div class="grid">
+      {rest.map((p, i) => (
+        <figure>
+          <a href={p.full} data-title={p.title}>
+            <Image src={p.src} alt={p.title} widths={[400, 700, 1000]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" loading={i < 6 ? 'eager' : 'lazy'} />
+          </a>
+          <figcaption class="label"><span class="n">{String(i + 1).padStart(2, '0')}</span> {p.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
 
   <dialog class="lightbox" aria-label="Photo viewer">
     <button class="close" aria-label="Close">×</button>
@@ -47,7 +73,7 @@ const items = await Promise.all(
 </Base>
 
 <script>
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.grid a')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-title]')];
   const dlg = document.querySelector<HTMLDialogElement>('.lightbox')!;
   const img = dlg.querySelector('img')!;
   const cap = dlg.querySelector('.caption')!;
@@ -77,6 +103,25 @@ const items = await Promise.all(
 </script>
 
 <style>
+  .favs { margin-bottom: 5rem; }
+  .fav-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .fav-grid figure { margin: 0; }
+  .fav-grid img { display: block; width: 100%; height: auto; }
+  .f0 { grid-column: span 4; }
+  .f1 { grid-column: span 2; }
+  .f2 { grid-column: span 2; }
+  .f3 { grid-column: span 4; }
+  .f4 { grid-column: 3 / span 2; }
+  @media (max-width: 44rem) {
+    .fav-grid { grid-template-columns: 1fr; }
+    .fav-grid figure { grid-column: auto; }
+  }
+
   .head { max-width: var(--measure); margin-bottom: 3rem; }
   .intro { font-size: 1.05rem; color: var(--ink-2); }
   .head .label { margin-bottom: 1.25rem; }

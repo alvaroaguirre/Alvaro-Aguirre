@@ -1,6 +1,10 @@
-// Film photos shown on /photography, in display order.
+// Photos shown on /photography, in display order (mostly 35mm film).
 // To add one: drop the file in src/assets/photos/ and add a line here.
 export const photos: { file: string; title: string }[] = [
+  // Recent, from Instagram (@noimportra)
+  { file: 'cafe_by_the_sea.jpg', title: 'Café by the sea' },
+  { file: 'fuel_stop.jpg', title: 'Fuel stop' },
+  { file: 'proximo_viaje.jpg', title: 'A un clic de tu próximo viaje' },
   { file: 'pink.jpg', title: 'Pink trees' },
   { file: 'plane.jpg', title: 'Little plane' },
   { file: 'dust.jpg', title: 'Rust' },
@@ -59,3 +63,9 @@ export const photos: { file: string; title: string }[] = [
   { file: 'big_wheel.jpg', title: 'Big wheel' },
   { file: 'left_behind.jpg', title: 'Left behind' },
 ];
+
+// Favourites: shown big at the top of /photography (in this order).
+// The first three also appear on the home page.
+export const featured = ['cafe_by_the_sea.jpg', 'fuel_stop.jpg', 'proximo_viaje.jpg', 'swan.jpeg', 'birdman.jpeg'];
+
+export const instagram = { handle: '@noimportra', href: 'https://www.instagram.com/noimportra/' };
